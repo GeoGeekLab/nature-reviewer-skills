@@ -51,3 +51,13 @@ def test_text_extraction_has_real_anchors(tmp_path: Path) -> None:
         {"source": "paper.md", "anchor": "line:1", "text": "Title"},
         {"source": "paper.md", "anchor": "line:3", "text": "A claim."},
     ]
+
+
+def test_utf8_bom_markdown_and_json_extraction(tmp_path: Path) -> None:
+    md_path = tmp_path / "bom.md"
+    md_path.write_bytes(b"\xef\xbb\xbfTitle\nClaim\n")
+    assert extract_records(md_path)[0]["text"] == "Title"
+
+    json_path = tmp_path / "bom.json"
+    json_path.write_bytes(b'\xef\xbb\xbf{"claim": "verified"}\n')
+    assert extract_records(json_path)[0]["text"] == '{"claim": "verified"}'

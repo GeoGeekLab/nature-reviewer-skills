@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_unicode_tokenization() -> None:
     assert "cross-validation" in tokenize("Cross-validation and uncertainty")
+    assert tokenize("التَّحَقُّقُ المَنْهَجِيُّ") == ["التحقق", "المنهجي"]
+    assert tokenize("التـحـقـق") == ["التحقق"]
 
 
 def test_all_source_schemas_normalize() -> None:
