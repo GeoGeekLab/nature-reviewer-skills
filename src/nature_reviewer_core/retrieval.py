@@ -30,8 +30,18 @@ FIELD_WEIGHTS = {
 }
 
 
+def _strip_combining_and_tatweel(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text)
+    cleaned = "".join(
+        ch
+        for ch in decomposed
+        if unicodedata.category(ch) != "Mn" and ch != "\u0640"
+    )
+    return unicodedata.normalize("NFKC", cleaned)
+
+
 def tokenize(text: str) -> list[str]:
-    normalized = unicodedata.normalize("NFKC", text).casefold()
+    normalized = _strip_combining_and_tatweel(unicodedata.normalize("NFKC", text)).casefold()
     return [
         token.strip("_-") for token in TOKEN_RE.findall(normalized) if len(token.strip("_-")) > 1
     ]
