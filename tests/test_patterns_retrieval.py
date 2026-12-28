@@ -13,6 +13,11 @@ def test_unicode_tokenization() -> None:
     assert tokenize("التـحـقـق") == ["التحقق"]
 
 
+def test_japanese_dakuten_preserved() -> None:
+    assert tokenize("ガラス カラス") == ["ガラス", "カラス"]
+    assert tokenize("カ\u3099ラス") == ["ガラス"]
+
+
 def test_all_source_schemas_normalize() -> None:
     for skill in discover_review_package_roots(ROOT):
         patterns = load_patterns(skill)
