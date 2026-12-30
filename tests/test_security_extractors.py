@@ -51,3 +51,16 @@ def test_text_extraction_has_real_anchors(tmp_path: Path) -> None:
         {"source": "paper.md", "anchor": "line:1", "text": "Title"},
         {"source": "paper.md", "anchor": "line:3", "text": "A claim."},
     ]
+
+
+@pytest.mark.parametrize(
+    ("suffix", "text"),
+    [("md", "Title"), ("txt", "Title"), ("json", '{"claim": 1}'), ("jsonl", '{"claim": 1}\n{}')],
+)
+def test_utf8_bom_extraction(tmp_path: Path, suffix: str, text: str) -> None:
+    path = tmp_path / f"bom.{suffix}"
+    path.write_text(text, encoding="utf-8-sig")
+    assert extract_records(path) == [
+        {"source": path.name, "anchor": f"line:{i}", "text": line}
+        for i, line in enumerate(text.splitlines(), 1)
+    ]

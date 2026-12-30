@@ -89,7 +89,7 @@ def extract_records(
     safe = safe_input_path(path, limits)
     suffix = safe.suffix.casefold()
     if suffix in {".txt", ".md"}:
-        text = bounded_text(safe.read_text(encoding="utf-8", errors="strict"), limits)
+        text = bounded_text(safe.read_text(encoding="utf-8-sig", errors="strict"), limits)
         return _records_from_text(text, safe.name)
     if suffix == ".csv":
         text = bounded_text(safe.read_text(encoding="utf-8-sig", errors="strict"), limits)
@@ -100,7 +100,7 @@ def extract_records(
             )
         return records
     if suffix in {".json", ".jsonl"}:
-        text = bounded_text(safe.read_text(encoding="utf-8", errors="strict"), limits)
+        text = bounded_text(safe.read_text(encoding="utf-8-sig", errors="strict"), limits)
         if suffix == ".json":
             json.loads(text)
         else:
